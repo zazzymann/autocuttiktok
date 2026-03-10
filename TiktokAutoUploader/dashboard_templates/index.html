@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TikTok Automation Hub</title>
+    <link rel="stylesheet" href="/dashboard_static/style.css" />
+  </head>
+  <body>
+    <div class="pageGlow pageGlowA"></div>
+    <div class="pageGlow pageGlowB"></div>
+
+    <main class="shell">
+      <header class="hero">
+        <div class="heroCopy">
+          <div class="eyebrow">TikTok Automation Hub</div>
+          <h1>Cria clips, monta fila inteligente e publica em varias contas.</h1>
+          <p>
+            Um painel unico para juntar o heatmap clipper com o uploader do TikTok, com projetos,
+            status, contas e limpeza de arquivos locais.
+          </p>
+        </div>
+        <div class="heroStats">
+          <div class="statCard">
+            <span class="statLabel">Contas</span>
+            <strong id="sumAccounts">0</strong>
+          </div>
+          <div class="statCard">
+            <span class="statLabel">Projetos</span>
+            <strong id="sumProjects">0</strong>
+          </div>
+          <div class="statCard">
+            <span class="statLabel">Fila pendente</span>
+            <strong id="sumPending">0</strong>
+          </div>
+          <div class="statCard accent">
+            <span class="statLabel">Jobs ativos</span>
+            <strong id="sumRunning">0</strong>
+          </div>
+        </div>
+      </header>
+
+      <nav class="tabs" aria-label="Areas do painel">
+        <button class="tabBtn active" data-tab="pipeline">Pipeline</button>
+        <button class="tabBtn" data-tab="projects">Projetos</button>
+        <button class="tabBtn" data-tab="status">Status</button>
+        <button class="tabBtn" data-tab="settings">Configuracoes</button>
+      </nav>
+
+      <section class="tabPanel active" data-panel="pipeline">
+        <div class="grid pipelineGrid">
+          <section class="panel tall">
+            <div class="panelHead">
+              <div>
+                <div class="panelKicker">Criacao</div>
+                <h2>Gerar clips do YouTube</h2>
+              </div>
+              <div id="clipJobInline" class="pill muted">Pronto</div>
+            </div>
+
+            <div id="previewBox" class="previewCard hidden">
+              <img id="previewThumb" alt="" />
+              <div class="previewMeta">
+                <strong id="previewTitle">Sem preview</strong>
+                <span id="previewSub"></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="clipUrl">URL do video</label>
+              <input id="clipUrl" class="input" placeholder="https://www.youtube.com/watch?v=..." />
+            </div>
+
+            <div class="fields two">
+              <div class="field">
+                <label for="clipMode">Modo</label>
+                <select id="clipMode" class="input">
+                  <option value="heatmap">Heatmap</option>
+                  <option value="custom">Custom start/end</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="clipRatio">Ratio</label>
+                <select id="clipRatio" class="input">
+                  <option value="9:16">9:16</option>
+                  <option value="1:1">1:1</option>
+                  <option value="16:9">16:9</option>
+                  <option value="original">Original</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="fields three">
+              <div class="field">
+                <label for="clipCrop">Crop</label>
+                <select id="clipCrop" class="input">
+                  <option value="default">Default</option>
+                  <option value="split_left">Split left</option>
+                  <option value="split_right">Split right</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="clipPadding">Padding</label>
+                <input id="clipPadding" class="input" type="number" min="0" value="10" />
+              </div>
+              <div class="field">
+                <label for="clipMaxClips">Max clips</label>
+                <input id="clipMaxClips" class="input" type="number" min="1" value="6" />
+              </div>
+            </div>
+
+            <div class="fields three">
+              <div class="field">
+                <label for="clipSubtitle">Legenda</label>
+                <select id="clipSubtitle" class="input">
+                  <option value="false">Nao</option>
+                  <option value="true">Sim</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="clipWhisperModel">Modelo</label>
+                <select id="clipWhisperModel" class="input">
+                  <option value="tiny">tiny</option>
+                  <option value="base">base</option>
+                  <option value="small">small</option>
+                  <option value="medium">medium</option>
+                  <option value="large-v3">large-v3</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="clipSubtitleLocation">Posicao da legenda</label>
+                <select id="clipSubtitleLocation" class="input">
+                  <option value="bottom">Bottom</option>
+                  <option value="center">Center</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="fields two">
+              <div class="field">
+                <label for="clipSubtitleFont">Fonte</label>
+                <input id="clipSubtitleFont" class="input" placeholder="Plus Jakarta Sans" />
+              </div>
+              <div class="field">
+                <label for="clipSubtitleFontsDir">Pasta de fontes</label>
+                <input id="clipSubtitleFontsDir" class="input" placeholder="fonts" />
+              </div>
+            </div>
+
+            <div id="customClipBox" class="fields two hidden">
+              <div class="field">
+                <label for="clipStart">Inicio</label>
+                <input id="clipStart" class="input" placeholder="00:42 ou 42" />
+              </div>
+              <div class="field">
+                <label for="clipEnd">Fim</label>
+                <input id="clipEnd" class="input" placeholder="01:11 ou 71" />
+              </div>
+            </div>
+
+            <div class="actionRow">
+              <button id="previewBtn" class="btn ghost" type="button">Preview</button>
+              <button id="scanBtn" class="btn ghost" type="button">Ler heatmap</button>
+              <button id="createClipBtn" class="btn" type="button">Criar projeto</button>
+            </div>
+
+            <div class="sectionDivider">
+              <span>Segmentos encontrados</span>
+              <small id="segmentMeta">Nada escaneado</small>
+            </div>
+            <div id="segmentsList" class="segmentList emptyState">
+              Cole uma URL e clique em "Ler heatmap".
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panelHead">
+              <div>
+                <div class="panelKicker">Fila rapida</div>
+                <h2>Postar so com o link</h2>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="linksTextarea">Links</label>
+              <textarea id="linksTextarea" class="input textarea" placeholder="Um link por linha"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="linkTitle">Legenda fixa</label>
+              <input id="linkTitle" class="input" placeholder="Opcional. Se vazio, usa o titulo do video." />
+            </div>
+
+            <div class="field">
+              <label>Contas destino</label>
+              <div id="linkAccounts" class="accountGrid emptyState compact">
+                Adicione contas na aba de configuracoes.
+              </div>
+            </div>
+
+            <div class="fields two">
+              <div class="field">
+                <label for="linkStartAt">Comecar em</label>
+                <input id="linkStartAt" class="input" type="datetime-local" />
+              </div>
+              <div class="field">
+                <label for="linkScheduleMode">Modo de agendamento</label>
+                <select id="linkScheduleMode" class="input">
+                  <option value="hybrid">Hibrido</option>
+                  <option value="machine">Maquina</option>
+                  <option value="tiktok">TikTok nativo</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="fields three">
+              <div class="field">
+                <label for="linkIntervalHours">Intervalo base (h)</label>
+                <input id="linkIntervalHours" class="input" type="number" step="0.25" min="0.34" value="2" />
+              </div>
+              <div class="field">
+                <label for="linkJitterMinutes">Jitter (min)</label>
+                <input id="linkJitterMinutes" class="input" type="number" min="0" value="12" />
+              </div>
+              <div class="field">
+                <label for="linkDeleteAfter">Limpar depois</label>
+                <select id="linkDeleteAfter" class="input">
+                  <option value="false">Nao</option>
+                  <option value="true">Sim</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="callout">
+              O modo hibrido tenta usar o agendamento nativo do TikTok quando o horario cabe na janela de 20 min a 10 dias.
+              Fora disso, a maquina segura a fila e publica na hora certa.
+            </div>
+
+            <button id="scheduleLinksBtn" class="btn wide" type="button">Montar fila de links</button>
+          </section>
+        </div>
+      </section>
+
+      <section class="tabPanel" data-panel="projects">
+        <div class="panel stickyPanel">
+          <div class="panelHead">
+            <div>
+              <div class="panelKicker">Agendamento por projeto</div>
+              <h2>Fila padrao para os clips selecionados</h2>
+            </div>
+          </div>
+
+          <div class="fields four">
+            <div class="field">
+              <label for="projectTitle">Legenda fixa</label>
+              <input id="projectTitle" class="input" placeholder="Opcional" />
+            </div>
+            <div class="field">
+              <label for="projectStartAt">Comecar em</label>
+              <input id="projectStartAt" class="input" type="datetime-local" />
+            </div>
+            <div class="field">
+              <label for="projectIntervalHours">Intervalo base (h)</label>
+              <input id="projectIntervalHours" class="input" type="number" step="0.25" min="0.34" value="2" />
+            </div>
+            <div class="field">
+              <label for="projectJitterMinutes">Jitter (min)</label>
+              <input id="projectJitterMinutes" class="input" type="number" min="0" value="12" />
+            </div>
+          </div>
+
+          <div class="fields three">
+            <div class="field">
+              <label for="projectScheduleMode">Modo de agendamento</label>
+              <select id="projectScheduleMode" class="input">
+                <option value="hybrid">Hibrido</option>
+                <option value="machine">Maquina</option>
+                <option value="tiktok">TikTok nativo</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="projectDeleteAfter">Apagar clip depois do envio</label>
+              <select id="projectDeleteAfter" class="input">
+                <option value="false">Nao</option>
+                <option value="true">Sim</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Contas destino</label>
+              <div id="projectAccounts" class="accountGrid compact emptyState">
+                Adicione contas na aba de configuracoes.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="projectsList" class="projectGrid emptyState">
+          Nenhum projeto criado ainda.
+        </div>
+      </section>
+
+      <section class="tabPanel" data-panel="status">
+        <div class="grid statusGrid">
+          <section class="panel">
+            <div class="panelHead">
+              <div>
+                <div class="panelKicker">Downloads e criacao</div>
+                <h2>Jobs de projeto</h2>
+              </div>
+            </div>
+            <div id="clipJobsList" class="jobList emptyState">Nenhum job de criacao por enquanto.</div>
+          </section>
+
+          <section class="panel">
+            <div class="panelHead">
+              <div>
+                <div class="panelKicker">Publicacao</div>
+                <h2>Fila de upload</h2>
+              </div>
+            </div>
+            <div id="uploadJobsList" class="jobList emptyState">Nenhum upload agendado.</div>
+          </section>
+        </div>
+      </section>
+
+      <section class="tabPanel" data-panel="settings">
+        <div class="grid settingsGrid">
+          <section class="panel">
+            <div class="panelHead">
+              <div>
+                <div class="panelKicker">Contas</div>
+                <h2>Gerenciar logins</h2>
+              </div>
+            </div>
+
+            <div class="fields two">
+              <div class="field">
+                <label for="accountName">Nome da conta</label>
+                <input id="accountName" class="input" placeholder="ex: nicho-games-01" />
+              </div>
+              <div class="field alignEnd">
+                <button id="loginAccountBtn" class="btn wide" type="button">Abrir login no navegador</button>
+              </div>
+            </div>
+
+            <div class="callout">
+              O navegador do TikTok abre em uma janela separada. Depois do login, a sessao fica salva localmente no painel.
+            </div>
+
+            <div id="accountsList" class="stack emptyState">Nenhuma conta cadastrada.</div>
+          </section>
+
+          <section class="panel">
+            <div class="panelHead">
+              <div>
+                <div class="panelKicker">Padroes</div>
+                <h2>Configuracoes gerais</h2>
+              </div>
+            </div>
+
+            <form id="settingsForm" class="stack formStack">
+              <div class="fields four">
+                <div class="field">
+                  <label for="settingsRatio">Ratio</label>
+                  <select id="settingsRatio" class="input">
+                    <option value="9:16">9:16</option>
+                    <option value="1:1">1:1</option>
+                    <option value="16:9">16:9</option>
+                    <option value="original">Original</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="settingsCrop">Crop</label>
+                  <select id="settingsCrop" class="input">
+                    <option value="default">Default</option>
+                    <option value="split_left">Split left</option>
+                    <option value="split_right">Split right</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="settingsPadding">Padding</label>
+                  <input id="settingsPadding" class="input" type="number" min="0" />
+                </div>
+                <div class="field">
+                  <label for="settingsMaxClips">Max clips</label>
+                  <input id="settingsMaxClips" class="input" type="number" min="1" />
+                </div>
+              </div>
+
+              <div class="fields four">
+                <div class="field">
+                  <label for="settingsSubtitle">Legenda por padrao</label>
+                  <select id="settingsSubtitle" class="input">
+                    <option value="false">Nao</option>
+                    <option value="true">Sim</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="settingsWhisperModel">Modelo Whisper</label>
+                  <select id="settingsWhisperModel" class="input">
+                    <option value="tiny">tiny</option>
+                    <option value="base">base</option>
+                    <option value="small">small</option>
+                    <option value="medium">medium</option>
+                    <option value="large-v3">large-v3</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="settingsSubtitleFont">Fonte da legenda</label>
+                  <input id="settingsSubtitleFont" class="input" />
+                </div>
+                <div class="field">
+                  <label for="settingsSubtitleLocation">Posicao da legenda</label>
+                  <select id="settingsSubtitleLocation" class="input">
+                    <option value="bottom">Bottom</option>
+                    <option value="center">Center</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="fields four">
+                <div class="field">
+                  <label for="settingsScheduleMode">Modo de agendamento</label>
+                  <select id="settingsScheduleMode" class="input">
+                    <option value="hybrid">Hibrido</option>
+                    <option value="machine">Maquina</option>
+                    <option value="tiktok">TikTok nativo</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="settingsIntervalHours">Intervalo base (h)</label>
+                  <input id="settingsIntervalHours" class="input" type="number" step="0.25" min="0.34" />
+                </div>
+                <div class="field">
+                  <label for="settingsJitterMinutes">Jitter (min)</label>
+                  <input id="settingsJitterMinutes" class="input" type="number" min="0" />
+                </div>
+                <div class="field">
+                  <label for="settingsAccountStaggerMinutes">Offset entre contas (min)</label>
+                  <input id="settingsAccountStaggerMinutes" class="input" type="number" min="0" />
+                </div>
+              </div>
+
+              <div class="fields four">
+                <div class="field">
+                  <label for="settingsWindowStart">Janela inicio</label>
+                  <input id="settingsWindowStart" class="input" placeholder="08:00" />
+                </div>
+                <div class="field">
+                  <label for="settingsWindowEnd">Janela fim</label>
+                  <input id="settingsWindowEnd" class="input" placeholder="22:00" />
+                </div>
+                <div class="field">
+                  <label for="settingsStartDelayMinutes">Atraso inicial padrao (min)</label>
+                  <input id="settingsStartDelayMinutes" class="input" type="number" min="0" />
+                </div>
+                <div class="field">
+                  <label for="settingsDeleteAfterUpload">Apagar arquivo depois do envio</label>
+                  <select id="settingsDeleteAfterUpload" class="input">
+                    <option value="false">Nao</option>
+                    <option value="true">Sim</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="fields four">
+                <div class="field">
+                  <label for="settingsVisibilityType">Visibilidade</label>
+                  <select id="settingsVisibilityType" class="input">
+                    <option value="0">Publico</option>
+                    <option value="1">Privado</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="settingsAllowComment">Comentarios</label>
+                  <select id="settingsAllowComment" class="input">
+                    <option value="1">Ativado</option>
+                    <option value="0">Desativado</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="settingsAllowDuet">Dueto</label>
+                  <select id="settingsAllowDuet" class="input">
+                    <option value="0">Desativado</option>
+                    <option value="1">Ativado</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="settingsAllowStitch">Stitch</label>
+                  <select id="settingsAllowStitch" class="input">
+                    <option value="0">Desativado</option>
+                    <option value="1">Ativado</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="fields two">
+                <div class="field">
+                  <label for="settingsSubtitleFontsDir">Pasta de fontes</label>
+                  <input id="settingsSubtitleFontsDir" class="input" />
+                </div>
+                <div class="field">
+                  <label for="settingsProxy">Proxy</label>
+                  <input id="settingsProxy" class="input" placeholder="http://user:pass@host:port" />
+                </div>
+              </div>
+
+              <button id="saveSettingsBtn" class="btn" type="submit">Salvar configuracoes</button>
+            </form>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div id="modalBackdrop" class="modalBackdrop"></div>
+      <div class="modalCard">
+        <div class="modalHead">
+          <strong id="modalTitle">Preview</strong>
+          <button id="modalClose" class="iconBtn" type="button">Fechar</button>
+        </div>
+        <div id="modalBody" class="modalBody"></div>
+      </div>
+    </div>
+
+    <script src="/dashboard_static/app.js"></script>
+  </body>
+</html>

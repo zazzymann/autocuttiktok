@@ -1,0 +1,824 @@
+:root {
+  --bg: #f7f1e7;
+  --bg-strong: #fff8ee;
+  --surface: rgba(255, 251, 244, 0.82);
+  --surface-strong: rgba(255, 248, 238, 0.95);
+  --line: rgba(95, 73, 41, 0.14);
+  --line-strong: rgba(95, 73, 41, 0.28);
+  --text: #1f1a13;
+  --muted: #75654f;
+  --brand: #cf5c36;
+  --brand-dark: #a8492b;
+  --brand-soft: rgba(207, 92, 54, 0.12);
+  --teal: #0e8b7f;
+  --ok: #11795d;
+  --warn: #c98214;
+  --error: #b7362d;
+  --shadow: 0 20px 40px rgba(83, 51, 27, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/Plus_Jakarta_Sans/static/PlusJakartaSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/Plus_Jakarta_Sans/static/PlusJakartaSans-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("/assets/fonts/Montserrat/static/Montserrat-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(255, 183, 128, 0.22), transparent 34%),
+    radial-gradient(circle at top right, rgba(29, 145, 129, 0.12), transparent 28%),
+    linear-gradient(180deg, #f4ecdf 0%, #f6f0e8 35%, #f3eee8 100%);
+  font: 14px/1.5 "Plus Jakarta Sans", sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.pageGlow {
+  position: fixed;
+  border-radius: 999px;
+  filter: blur(40px);
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+.pageGlowA {
+  top: 40px;
+  left: -60px;
+  width: 280px;
+  height: 280px;
+  background: rgba(255, 166, 117, 0.28);
+}
+
+.pageGlowB {
+  top: 180px;
+  right: -70px;
+  width: 240px;
+  height: 240px;
+  background: rgba(14, 139, 127, 0.15);
+}
+
+.shell {
+  position: relative;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 28px 18px 72px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.3fr .9fr;
+  gap: 24px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background:
+    linear-gradient(135deg, rgba(255, 248, 240, 0.92), rgba(255, 252, 248, 0.74)),
+    linear-gradient(135deg, rgba(207, 92, 54, 0.08), rgba(14, 139, 127, 0.05));
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+}
+
+.heroCopy h1 {
+  margin: 8px 0 12px;
+  font: 700 42px/1.04 "Montserrat", sans-serif;
+  letter-spacing: -0.04em;
+  max-width: 11ch;
+}
+
+.heroCopy p {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.eyebrow,
+.panelKicker {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--brand);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.heroStats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.statCard {
+  padding: 16px 18px;
+  border-radius: 22px;
+  border: 1px solid rgba(95, 73, 41, 0.12);
+  background: rgba(255, 255, 255, 0.48);
+  min-height: 112px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.statCard strong {
+  font: 700 34px/1 "Montserrat", sans-serif;
+}
+
+.statCard.accent {
+  background: linear-gradient(145deg, rgba(207, 92, 54, 0.14), rgba(255, 249, 243, 0.58));
+  border-color: rgba(207, 92, 54, 0.26);
+}
+
+.statLabel {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin: 18px 0 16px;
+  flex-wrap: wrap;
+}
+
+.tabBtn {
+  border: 1px solid var(--line);
+  background: rgba(255, 251, 244, 0.62);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: .18s ease;
+}
+
+.tabBtn:hover {
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+
+.tabBtn.active {
+  background: var(--text);
+  color: #fff8f0;
+  border-color: var(--text);
+}
+
+.tabPanel {
+  display: none;
+}
+
+.tabPanel.active {
+  display: block;
+}
+
+.grid {
+  display: grid;
+  gap: 18px;
+}
+
+.pipelineGrid {
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, .9fr);
+}
+
+.statusGrid,
+.settingsGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.panel {
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+  padding: 22px;
+}
+
+.panel.tall {
+  min-height: 680px;
+}
+
+.stickyPanel {
+  position: sticky;
+  top: 14px;
+  z-index: 4;
+  margin-bottom: 18px;
+}
+
+.panelHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.panelHead h2 {
+  margin: 2px 0 0;
+  font: 700 24px/1.1 "Montserrat", sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.previewCard {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  margin-bottom: 18px;
+  background: rgba(255, 255, 255, 0.52);
+}
+
+.previewCard img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 1px solid rgba(95, 73, 41, 0.12);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.previewMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: center;
+}
+
+.previewMeta strong {
+  font-size: 18px;
+}
+
+.previewMeta span {
+  color: var(--muted);
+}
+
+.field {
+  display: grid;
+  gap: 7px;
+}
+
+.field label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.fields {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.fields.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.fields.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.fields.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.input {
+  width: 100%;
+  border: 1px solid rgba(95, 73, 41, 0.16);
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--text);
+  border-radius: 16px;
+  padding: 12px 14px;
+  outline: none;
+  transition: .16s ease;
+}
+
+.input:focus {
+  border-color: rgba(207, 92, 54, 0.5);
+  box-shadow: 0 0 0 4px rgba(207, 92, 54, 0.08);
+}
+
+.textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.alignEnd {
+  align-content: end;
+}
+
+.actionRow {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 14px 0 6px;
+}
+
+.btn {
+  border: 0;
+  border-radius: 16px;
+  padding: 12px 16px;
+  color: #fff7ef;
+  background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+  cursor: pointer;
+  font-weight: 700;
+  transition: transform .14s ease, box-shadow .14s ease, opacity .14s ease;
+  box-shadow: 0 12px 20px rgba(207, 92, 54, 0.18);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn.ghost {
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--text);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+
+.btn.smallBtn {
+  padding: 9px 12px;
+  border-radius: 14px;
+  font-size: 13px;
+}
+
+.btn.wide {
+  width: 100%;
+}
+
+.callout {
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(14, 139, 127, 0.18);
+  background: rgba(14, 139, 127, 0.08);
+  color: #21544d;
+  margin: 6px 0 16px;
+}
+
+.sectionDivider {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 18px 0 10px;
+}
+
+.sectionDivider span {
+  font-weight: 700;
+}
+
+.sectionDivider small {
+  color: var(--muted);
+}
+
+.segmentList,
+.jobList,
+.stack,
+.projectGrid {
+  display: grid;
+  gap: 12px;
+}
+
+.segment {
+  display: grid;
+  grid-template-columns: 96px 1fr auto;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.56);
+  cursor: pointer;
+  transition: .14s ease;
+}
+
+.segment:hover {
+  border-color: rgba(207, 92, 54, 0.28);
+  transform: translateY(-1px);
+}
+
+.segment.selected {
+  background: rgba(207, 92, 54, 0.12);
+  border-color: rgba(207, 92, 54, 0.36);
+}
+
+.segmentThumb {
+  width: 96px;
+  height: 54px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 1px solid rgba(95, 73, 41, 0.12);
+}
+
+.segmentMain {
+  display: grid;
+  gap: 4px;
+  align-content: center;
+}
+
+.segmentTitle {
+  font-weight: 700;
+}
+
+.segmentMeta {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.segmentSide {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: end;
+}
+
+.projectGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.projectCard {
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: var(--surface-strong);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.projectTop {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 0;
+}
+
+.projectThumb {
+  width: 100%;
+  height: 100%;
+  min-height: 160px;
+  object-fit: cover;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.projectBody {
+  padding: 18px;
+  display: grid;
+  gap: 14px;
+}
+
+.projectHeadLine {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.projectTitle {
+  margin: 0;
+  font: 700 22px/1.1 "Montserrat", sans-serif;
+}
+
+.projectMeta {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.projectClips {
+  display: grid;
+  gap: 10px;
+}
+
+.clipRow {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(95, 73, 41, 0.12);
+  background: rgba(255, 255, 255, 0.66);
+}
+
+.clipInfo {
+  display: grid;
+  gap: 2px;
+}
+
+.clipName {
+  font-weight: 700;
+}
+
+.clipMeta {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.clipActions,
+.rowActions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.accountGrid {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.accountChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.76);
+  color: var(--text);
+}
+
+.compact {
+  min-height: 46px;
+}
+
+.jobItem,
+.accountItem {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.64);
+  border-radius: 18px;
+  padding: 14px;
+}
+
+.jobTop,
+.accountTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: start;
+}
+
+.jobName,
+.accountName {
+  font-weight: 700;
+}
+
+.jobMetaLine {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.jobLogs {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.jobLogs li + li {
+  margin-top: 3px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.pill.muted {
+  color: var(--muted);
+}
+
+.pill.pending {
+  color: var(--warn);
+  background: rgba(201, 130, 20, 0.08);
+  border-color: rgba(201, 130, 20, 0.18);
+}
+
+.pill.running,
+.pill.dispatching,
+.pill.uploading,
+.pill.processing {
+  color: var(--brand-dark);
+  background: rgba(207, 92, 54, 0.1);
+  border-color: rgba(207, 92, 54, 0.22);
+}
+
+.pill.done,
+.pill.ready,
+.pill.posted,
+.pill.scheduled_on_tiktok {
+  color: var(--ok);
+  background: rgba(17, 121, 93, 0.1);
+  border-color: rgba(17, 121, 93, 0.22);
+}
+
+.pill.error,
+.pill.login_error,
+.pill.cancelled,
+.pill.missing_cookie {
+  color: var(--error);
+  background: rgba(183, 54, 45, 0.08);
+  border-color: rgba(183, 54, 45, 0.16);
+}
+
+.bar {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(95, 73, 41, 0.08);
+  border: 1px solid rgba(95, 73, 41, 0.08);
+  margin-top: 10px;
+}
+
+.bar > div {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--brand), #ee8d4f);
+}
+
+.emptyState {
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px dashed rgba(95, 73, 41, 0.22);
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.toast {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  max-width: 360px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(31, 26, 19, 0.95);
+  color: #fff6ed;
+  box-shadow: 0 18px 32px rgba(31, 26, 19, 0.2);
+  z-index: 90;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  z-index: 95;
+}
+
+.modalBackdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(33, 25, 17, 0.45);
+  backdrop-filter: blur(8px);
+}
+
+.modalCard {
+  position: relative;
+  width: min(980px, 100%);
+  max-height: 90vh;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 248, 238, 0.14);
+  background: #1f1914;
+  color: #fff5ea;
+}
+
+.modalHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.modalBody {
+  padding: 16px;
+  max-height: calc(90vh - 62px);
+  overflow: auto;
+}
+
+.iconBtn {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: inherit;
+  padding: 10px 12px;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.modalBody iframe,
+.modalBody video {
+  width: 100%;
+  border: 0;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.modalBody iframe {
+  min-height: 420px;
+}
+
+.formStack {
+  gap: 12px;
+}
+
+@media (max-width: 1180px) {
+  .pipelineGrid,
+  .statusGrid,
+  .settingsGrid,
+  .projectGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .shell {
+    padding: 18px 14px 56px;
+  }
+
+  .hero {
+    padding: 20px;
+    border-radius: 22px;
+  }
+
+  .heroCopy h1 {
+    font-size: 32px;
+  }
+
+  .fields.two,
+  .fields.three,
+  .fields.four,
+  .previewCard,
+  .projectTop,
+  .segment,
+  .clipRow {
+    grid-template-columns: 1fr;
+  }
+
+  .segmentThumb {
+    width: 100%;
+    height: 180px;
+  }
+
+  .projectThumb {
+    min-height: 200px;
+  }
+
+  .jobTop,
+  .accountTop,
+  .projectHeadLine,
+  .sectionDivider {
+    flex-direction: column;
+    align-items: start;
+  }
+}

@@ -1,0 +1,11 @@
+.DS_Store
+
+TiktokAutoUploader/.env
+TiktokAutoUploader/.venv/
+TiktokAutoUploader/CookiesDir/
+TiktokAutoUploader/VideosDirPath/
+TiktokAutoUploader/dashboard_data/*.json
+
+youtube-heatmap-clipper/__pycache__/
+youtube-heatmap-clipper/output/
+
